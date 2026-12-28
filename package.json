@@ -1,0 +1,8 @@
+{
+  "name": "mzd-devlab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local browser harness for Mazda Connect GUI extensions with a simulated SDK",
+  "engines": {"node": ">=22"},
+  "scripts": {"start": "node server.js", "test": "node --test"}
+}
