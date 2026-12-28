@@ -16,3 +16,4 @@ Read the [overview](README.md) and [guide](docs/guide.md). Check the current mai
 2. Run `node server.js`. Follow the guide with Signal Scope and a second trusted fixture. Check all three languages, keyboard, buttons, empty data, timeout, recovery, pause/resume, restart and app replacement.
 3. Update README, AGENTS and guide in English, Russian and Ukrainian together when relevant. Update UI strings in all three languages. Check links and preserve identifiers and units.
 4. Inspect every staged path. Open a PR with Summary, Changes, Testing, Documentation, Compatibility, Known limitations and In-car verification. Identify skipped tests and distinguish desktop results from vehicle evidence.
+5. External contributors should open a PR from a branch in their fork. Keep local SDK files outside Git. Use synthetic fixtures and inspect screenshots for personal data before publication.

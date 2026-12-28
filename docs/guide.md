@@ -10,6 +10,21 @@
 2. Choose **Open folder** and select the directory containing manifest.conf. If the browser asks to upload a folder, proceed only with a trusted, dedicated extension folder. DevLab transfers the manifest and supported assets to its loopback server. The server holds them in memory. **Original app** returns to the startup snapshot.
 3. Alternatively start with `node server.js "/path/to/extension"`. The path is a directory, not a ZIP. After edits reselect the folder or restart the server to reread it. **Restart** reloads the in-memory view. Changing language also recreates the view. Ctrl+C ends the server.
 
+## Where the SDK comes from
+
+The default adapter ships in [web/sdk.js](../web/sdk.js). DevLab downloads nothing at startup. To use a trusted JavaScript SDK you already have, choose **Connect SDK** and select the folder containing `sdk.js` and `api.conf`. The vehicle services still use simulated data.
+
+Keep your authorized copy of `lib/gui-runtime` outside the checkout. Select that folder directly or use the commands below. The first runs Signal Scope and the second runs your view.
+
+```sh
+node server.js --sdk "/path/to/lib/gui-runtime"
+node server.js "/path/to/extension" --sdk "/path/to/lib/gui-runtime"
+```
+
+The picker sends only `sdk.js` (up to 256 KiB) and `api.conf` (up to 4 KiB) to the local server. It holds the runtime in memory for this server session. Use one tab on a trusted computer. Other local programs may access the server. **Disconnect SDK** restores the built-in adapter. Switching apps or SDKs clears the event log and custom JSON. Stop the server after testing.
+
+The HTML must reference `/data/integration/mzd-gui-runtime/sdk.js` directly. The displayed API comes from `api=N` in `api.conf`. A warning appears below the manifest’s required level. We tested API 5 with Signal Scope using the CLI. The number alone proves neither compatibility nor authenticity. The following API list describes the built-in adapter.
+
 ## Smallest example
 
 Create manifest.conf, assets/index.html and assets/app.js in this order. The script logs the response in SDK activity. The view itself is blank until you add HTML.

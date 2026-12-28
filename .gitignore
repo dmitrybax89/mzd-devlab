@@ -4,3 +4,12 @@ node_modules/
 *.log
 coverage/
 local/
+gui-runtime/
+api.conf
+**/sdk.js
+!web/sdk.js
+*.csv
+*.zip
+*.pem
+*.key
+*.har

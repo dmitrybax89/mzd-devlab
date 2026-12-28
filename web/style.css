@@ -138,3 +138,6 @@ textarea {
         max-width: 824px;
     }
 }
+#sdkStatus{color:#72e2cb;font-size:14px}
+#sdk{margin-left:auto}
+@media(max-width:920px){#sdk{margin-left:0}}

@@ -1,6 +1,6 @@
 'use strict';
 const sdk = window.MzdGuiModule;
-const lang = ['en_US', 'ru_RU', 'uk_UA'].indexOf(sdk.language());
+let lang = ['en_US', 'ru_RU', 'uk_UA'].indexOf(sdk.language());
 const tr = (...words) => words[lang] || words[0];
 const set = (id, s) => (document.getElementById(id).textContent = s);
 const ctx = document.querySelector('canvas').getContext('2d'),
@@ -52,5 +52,8 @@ sdk.onInput((action) => {
 sdk.onSuspend(stop);
 sdk.onResume(poll);
 sdk.onDispose(stop);
+sdk.loadLanguage((locale) => {
+    lang = ['en_US', 'ru_RU', 'uk_UA'].indexOf(locale);
+});
 sdk.ready();
 poll();

@@ -14,6 +14,14 @@ node server.js
 
 Open [127.0.0.1:8090](http://127.0.0.1:8090/). Signal Scope should show 42 km/h and 1,800 RPM. Move a slider or click **OK**. Select **Open folder** to try a trusted extension containing `manifest.conf` and `assets/`. Stop the server with Ctrl+C. No npm install is required.
 
+## Where the SDK comes from
+
+The default adapter ships in [web/sdk.js](web/sdk.js). DevLab downloads nothing at startup. To use a trusted JavaScript SDK you already have, choose **Connect SDK** and select the folder containing `sdk.js` and `api.conf`. The vehicle services still use simulated data.
+
+![Signal Scope with a local API 5 SDK and synthetic speed and RPM](docs/images/overview.jpg)
+
+Signal Scope with a local API 5 SDK and synthetic speed and RPM.
+
 ## Who can use it
 
 **Extension authors** can try a layout at the head unit’s native resolution before copying a build to USB. Check whether three-digit speeds fit, translated labels overlap or focus gets lost when navigating with the Commander.
@@ -52,6 +60,10 @@ The project grew out of testing a dashboard extension on a North American Mazda6
   }
 }
 ```
+
+With **No reply**, the log shows dropped requests and the display clears stale readings after 1.5 seconds.
+
+![With **No reply**, the log shows dropped requests and the display clears stale readings after 1.5 seconds.](docs/images/timeout.jpg)
 
 ## What works
 

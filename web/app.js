@@ -1,6 +1,17 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
 const labels = {
+    attach: ['Connect SDK', 'Подключить SDK', 'Підключити SDK'],
+    detach: ['Disconnect SDK', 'Отключить SDK', 'Від’єднати SDK'],
+    local: ['Local SDK', 'Локальный SDK', 'Локальний SDK'],
+    builtin: ['Simulated SDK', 'Имитация SDK', 'Імітація SDK'],
+    invalidSdk: [
+        'Select a trusted gui-runtime folder with sdk.js and api.conf.',
+        'Выбери проверенную папку gui-runtime с sdk.js и api.conf.',
+        'Вибери перевірену теку gui-runtime з sdk.js та api.conf.',
+    ],
+    mismatch: ['API below requested level', 'API ниже требуемого', 'API нижчий за потрібний'],
+
     open: ['Open folder', 'Открыть папку', 'Відкрити теку'],
     reset: ['Original app', 'Исходное приложение', 'Початковий застосунок'],
     reload: ['Restart', 'Заново', 'Перезапустити'],
@@ -63,11 +74,29 @@ function log(text) {
 function translate() {
     document.documentElement.lang = $('lang').value;
     document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = tr(el.dataset.t)));
+    set('sdk', tr(info?.localApi ? 'detach' : 'attach'));
+    set(
+        'sdkStatus',
+        info?.localApi
+            ? tr('local') +
+                  ' · API ' +
+                  info.localApi +
+                  (info.localApi < Number(info.api) ? ' · ' + tr('mismatch') : '')
+            : tr('builtin'),
+    );
     set('pause', tr(paused ? 'resume' : 'pause'));
     set('state', tr(state));
 }
 function send(kind, data = {}) {
-    if (token) frame.contentWindow.postMessage({ kind, token, ...data }, '*');
+    if (!token) return;
+    const message = info.localApi
+        ? {
+              type: 'mzd-gui-' + (kind === 'result' ? 'service-result' : kind),
+              token,
+              ...(kind === 'result' ? { id: data.seq, error: data.error, result: data.value } : data),
+          }
+        : { kind, token, ...data };
+    frame.contentWindow.postMessage(message, '*');
 }
 function stop() {
     send('dispose');
@@ -82,7 +111,8 @@ function start() {
     state = 'waiting';
     translate();
     token = crypto.randomUUID();
-    frame.src = info.url + '?lang=' + $('lang').value + '&run=' + token + '#' + token;
+    frame.src =
+        info.url + '?lang=' + $('lang').value + '&run=' + token + (info.localApi ? '#mzdgui=' : '#') + token;
     set('name', info.name);
     set('api', 'GUI API ' + info.api + ' · ' + info.id);
     log(info.id);
@@ -100,12 +130,38 @@ async function load(url, body) {
                 : {},
         );
         if (!res.ok) throw Error();
-        info = await res.json();
+        const next = await res.json();
+        stop();
+        lines.length = 0;
+        set('events', '');
+        $('json').value = '{"value": 42}';
+        $('json').hidden = true;
+        $('mode').value = 'auto';
+        info = next;
         start();
     } catch {
-        set('state', tr('bad'));
+        set('state', tr(url === '/runtime' ? 'invalidSdk' : 'bad'));
     }
 }
+$('sdk').onclick = () => (info?.localApi ? load('/detach', {}) : $('runtime').click());
+$('runtime').onchange = async (e) => {
+    const files = Array.from(e.target.files);
+    e.target.value = '';
+    if (!files.length) return;
+    try {
+        const pick = (name, limit) => {
+            const found = files.filter(
+                (f) => f.webkitRelativePath.split('/').length === 2 && f.name === name,
+            );
+            if (found.length !== 1 || found[0].size > limit) throw Error();
+            return found[0].text();
+        };
+        const [js, config] = await Promise.all([pick('sdk.js', 262144), pick('api.conf', 4096)]);
+        await load('/runtime', { js, config });
+    } catch {
+        set('state', tr('invalidSdk'));
+    }
+};
 $('open').onclick = () => $('files').click();
 $('files').onchange = async (e) => {
     const entries = [];
@@ -209,7 +265,35 @@ function request({ op, seq }) {
 }
 addEventListener('message', (e) => {
     if (!token || e.source !== frame.contentWindow || e.origin !== 'null' || e.data?.token !== token) return;
-    const d = e.data;
+    let d = e.data;
+    if (info.localApi) {
+        if (typeof d.type !== 'string' || !d.type.startsWith('mzd-gui-')) return;
+        const kind = d.type.slice(8);
+        if (kind === 'language-request') {
+            send('language', {
+                value: {
+                    language: ['en_US', 'ru_RU', 'uk_UA'][$('lang').selectedIndex],
+                    direction: 'ltr',
+                    texts: {},
+                },
+            });
+            return;
+        }
+        if (kind === 'units-request') {
+            send('units', { value: {} });
+            return;
+        }
+        if (kind === 'error' || kind === 'notify') {
+            log(d.message || d.text || kind);
+            return;
+        }
+        d = {
+            kind: kind === 'service-request' ? 'request' : kind === 'home' ? 'close' : kind,
+            op: d.operation,
+            seq: d.id,
+            text: d.message,
+        };
+    }
     if (d.kind === 'ready') {
         state = 'ready';
         translate();
