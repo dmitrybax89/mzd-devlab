@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>MZD DevLab</title>
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+    <body>
+        <header>
+            <div>
+                <b>MZD <em>DevLab</em></b> <small>0.1.0</small>
+            </div>
+            <select id="lang" aria-label="Language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="uk">Українська</option>
+            </select>
+        </header>
+        <nav>
+            <button id="open" data-t="open"></button
+            ><input id="files" type="file" webkitdirectory multiple hidden />
+            <button id="reset" data-t="reset"></button><button id="reload" data-t="reload"></button>
+            <button id="pause" data-t="pause"></button>
+        </nav>
+        <p id="notice" data-t="notice"></p>
+        <main>
+            <article>
+                <div class="row"><strong id="name"></strong><output id="state"></output></div>
+                <div id="screen"><iframe title="800 × 480" sandbox="allow-scripts"></iframe></div>
+                <div class="row"><span>800 × 480</span><span id="api"></span></div>
+                <section>
+                    <div class="row">
+                        <strong data-t="events"></strong><button id="clear" data-t="clear"></button>
+                    </div>
+                    <pre id="events"></pre>
+                </section>
+            </article>
+            <aside>
+                <section>
+                    <strong data-t="vehicle"></strong>
+                    <label
+                        ><span data-t="speed"></span><output id="km"></output
+                        ><input type="range" min="0" max="240" id="speed" value="42"
+                    /></label>
+                    <label
+                        >RPM <output id="rev"></output
+                        ><input type="range" min="0" max="8000" id="rpm" step="50" value="1800"
+                    /></label>
+                    <label><input type="checkbox" id="brake" /><span data-t="brake"></span></label>
+                </section>
+                <section>
+                    <strong>Commander</strong>
+                    <div id="pad"></div>
+                    <small data-t="keys"></small>
+                </section>
+                <section>
+                    <strong data-t="service"></strong>
+                    <label
+                        ><span data-t="delay"></span><output id="ms"></output
+                        ><input type="range" id="delay" value="60" max="2000" step="10"
+                    /></label>
+                    <select id="mode" aria-label="SDK">
+                        <option value="auto" data-t="auto"></option>
+                        <option value="json">JSON</option>
+                        <option value="empty" data-t="empty"></option>
+                        <option value="error" data-t="error"></option>
+                        <option value="drop" data-t="drop"></option>
+                    </select>
+                    <textarea id="json" hidden rows="5" aria-label="JSON">{"value": 42}</textarea>
+                    <p data-t="help"></p>
+                </section>
+            </aside>
+        </main>
+        <script src="/app.js"></script>
+    </body>
+</html>

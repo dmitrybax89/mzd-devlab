@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+    <meta charset="utf-8" /><title>Signal Scope</title>
+    <style>
+        body {
+            margin: 0;
+            background: #091622;
+            color: #e3f1ff;
+            font: 22px system-ui;
+        }
+        header,
+        footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 25px 36px;
+            color: #92aabd;
+        }
+        strong {
+            color: #59e8bd;
+        }
+        main {
+            display: flex;
+            gap: 90px;
+            padding: 10px 36px;
+        }
+        b {
+            display: block;
+            font-size: 75px;
+            font-variant-numeric: tabular-nums;
+        }
+        canvas {
+            margin: 18px 36px 0;
+        }
+        footer {
+            font-size: 18px;
+        }
+    </style>
+    <header><strong>SIGNAL SCOPE</strong><span id="status"></span></header>
+    <main>
+        <div><b id="speed">—</b>km/h</div>
+        <div><b id="rpm">—</b>RPM</div>
+    </main>
+    <canvas width="728" height="140"></canvas>
+    <footer><span id="key">—</span><span id="light"></span></footer>
+    <script src="/data/integration/mzd-gui-runtime/sdk.js"></script>
+    <script src="scope.js"></script>
+</html>

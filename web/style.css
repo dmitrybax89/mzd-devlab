@@ -1,0 +1,140 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #0a1019;
+    color: #edf4fa;
+    font: 15px system-ui;
+}
+header,
+nav,
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+header {
+    margin-bottom: 22px;
+}
+b {
+    font-size: 27px;
+    letter-spacing: -1px;
+}
+em,
+output {
+    color: #71e5c6;
+    font-style: normal;
+}
+small,
+p,
+.row {
+    color: #a5b6c7;
+    font-size: 14px;
+    line-height: 1.55;
+}
+nav {
+    justify-content: flex-start;
+}
+button,
+select,
+textarea {
+    background: #212e40;
+    color: inherit;
+    padding: 10px 13px;
+    border: 1px solid #374a5e;
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+}
+#open {
+    background: #71e5c6;
+    color: #0b2026;
+    font-weight: 600;
+}
+button:hover,
+select:hover {
+    border-color: #71e5c6;
+}
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 800px) minmax(280px, 1fr);
+    gap: 20px;
+}
+section {
+    padding: 16px;
+    background: #131e2b;
+    border: 1px solid #283747;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+label {
+    display: block;
+    margin: 14px 0 6px;
+}
+#screen {
+    aspect-ratio: 5/3;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #03090d;
+}
+iframe {
+    width: 800px;
+    height: 480px;
+    transform-origin: 0 0;
+    border: 0;
+}
+.row {
+    margin: 10px 0;
+}
+strong {
+    font-size: 16px;
+    color: #edf4fa;
+    overflow-wrap: anywhere;
+}
+input {
+    accent-color: #71e5c6;
+}
+input[type='range'],
+aside select,
+textarea {
+    width: 100%;
+    margin-top: 10px;
+}
+output {
+    float: right;
+    font-variant-numeric: tabular-nums;
+}
+#pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 12px 0;
+}
+pre {
+    height: 126px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #a7c8df;
+}
+#notice {
+    max-width: 86ch;
+}
+textarea {
+    cursor: text;
+    font-family: monospace;
+}
+@media (max-width: 920px) {
+    main {
+        display: block;
+    }
+    body {
+        padding: 12px;
+        max-width: 824px;
+    }
+}
